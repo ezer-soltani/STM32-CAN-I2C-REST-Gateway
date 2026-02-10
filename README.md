@@ -20,20 +20,31 @@ The project is divided into three main components:
 ## 🛠 Technical Core
 
 ### 1. Industrial Protocols & Networking
-*   **CAN Bus (Controller Area Network)**: Implemented for robust communication between the STM32 and the stepper motor controller. It handles message priority and real-time response for motor positioning.
+*   **CAN Bus (Controller Area Network)**: Implemented for robust communication between the STM32 and the stepper motor controller.
 *   **I2C (Inter-Integrated Circuit)**: High-speed communication with environmental and inertial sensors.
-*   **UART (Universal Asynchronous Receiver-Transmitter)**: Reliable serial bridge between the STM32 and Raspberry Pi for telemetry exchange.
+*   **UART**: Reliable serial bridge between the STM32 and Raspberry Pi.
+
+| CAN Configuration (CubeMX) | UART Verification |
+|---|---|
+| ![CAN Config](images/config_can.png) | ![UART Test](images/stm32_cmd.png) |
 
 ### 2. Hardware Interfacing
-*   **BMP280**: Robust driver implementation with Bosch-standard compensation algorithms for high-precision atmospheric data.
+*   **BMP280**: Robust driver implementation with Bosch-standard compensation algorithms.
 *   **MPU9250**: 6-axis IMU interfacing for real-time orientation and motion tracking.
-*   **Stepper Motor**: Precision driving via CAN frames, implementing proportional control based on temperature thresholds.
+
+| BMP280 Telemetry | MPU9250 Accel/Gyro |
+|---|---|
+| ![BMP280 Data](images/temp.png) | ![IMU Data](images/temp_acc.png) |
 
 ### 3. Software Stack
-*   **Firmware**: Developed in C using **STM32 HAL** (Hardware Abstraction Layer).
+*   **Firmware**: Developed in C using **STM32 HAL**.
 *   **Gateway**: Python-based bridge using `pyserial`.
-*   **Web API**: **Flask (REST API)** for real-time data exposure (JSON) and remote control.
-*   **Frontend**: Responsive dashboard for telemetry visualization and system configuration.
+*   **Web API**: **Flask (REST API)** for real-time data exposure (JSON).
+*   **Frontend**: Responsive dashboard for telemetry visualization.
+
+| REST API (Curl Test) | Web Dashboard |
+|---|---|
+| ![API Test](images/Rest_api.PNG) | ![Dashboard](images/page_web.PNG) |
 
 ---
 
