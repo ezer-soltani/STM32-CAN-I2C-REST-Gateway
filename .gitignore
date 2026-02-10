@@ -1,0 +1,28 @@
+# --- STM32CubeIDE ---
+stm32_firmware/Debug/
+stm32_firmware/Release/
+stm32_firmware/*.launch
+stm32_firmware/.settings/
+stm32_firmware/.mxproject
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+rpi_gateway/__pycache__/
+rpi_gateway/.venv/
+
+# --- OS / IDE ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Project Specific ---
+docs/*.log
+docs/*.aux
+docs/*.out
